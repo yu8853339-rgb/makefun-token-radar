@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="sweep" aria-hidden="true"></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Every protocol that records no token, ranked by what its token would be worth.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof">Snapshot loading…</div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the radar scores</h2>
+  <p id="formula"></p>
+  <p class="note">Implied value is the entry&rsquo;s own claim, never a prediction that a token will launch or when. A protocol &ldquo;records no token&rdquo; means DefiLlama carries no token for it — not proof that it has none.</p>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<section class="controls">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="name or slug…" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age with no token</option>
+      <option value="multiple">Category multiple</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th>Chains</th>
+        <th data-sort="tvl" class="num">TVL</th>
+        <th data-sort="growth" class="num">7d</th>
+        <th data-sort="age" class="num">No token</th>
+        <th data-sort="implied" class="num">Implied value</th>
+        <th data-sort="multiple" class="num">Multiple</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+</main>
+
+<section class="live">
+  <h2>Already trading — where the multiples come from</h2>
+  <p class="note">Each category&rsquo;s multiple is the median mcap/TVL of its protocols whose token already trades, shrunk toward the global median. The twelve largest traded tokens are listed here; the board itself ranks only protocols that record no token.</p>
+  <table id="liveTable">
+    <thead>
+      <tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Multiple</th></tr>
+    </thead>
+    <tbody id="liveRows"></tbody>
+  </table>
+</section>
+
+<footer class="foot">
+  <p>Token Radar — a make.fun token-radar-01 entry. Data: DefiLlama protocols snapshot, frozen at the competition&rsquo;s fetch. Values are the entry&rsquo;s own model output; nothing here is financial advice.</p>
+</footer>
+
+<aside class="detail" id="detail" hidden>
+  <button class="close" id="closeDetail" aria-label="Close detail">×</button>
+  <div id="detailBody"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
